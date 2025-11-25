@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: projet-cloud-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: projet-cloud
+  template:
+    metadata:
+      labels:
+        app: projet-cloud
+    spec:
+      containers:
+      - name: projet-cloud-container
+        image: aymriss/projet-cloud:v1
+        ports:
+        - containerPort: 3000
